@@ -1,24 +1,14 @@
-import { useState } from "react";
+import { GridBackground } from "./components/GridBackground";
+import { Hero } from "./components/Hero";
+// import { Navbar } from "./components/Navbar";
 
 function App() {
-  const [pos, setPos] = useState({ x: "0px", y: "0px" });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setPos({
-      x: `${e.clientX - rect.left}px`,
-      y: `${e.clientY - rect.top}px`,
-    });
-  };
-
   return (
-    <div className="min-h-screen bg-black">
-      <div
-        onMouseMove={handleMouseMove}
-        style={{ "--x": pos.x, "--y": pos.y }}
-        className="min-h-screen bg-black grid-bg"
-      ></div>
-    </div>
+    <GridBackground>
+      {/* <Navbar /> */}
+      <Hero />
+      {/* <Features /> */}
+    </GridBackground>
   );
 }
 

@@ -3,11 +3,39 @@
 @tailwind utilities;
 
 .grid-bg {
-    
+  /* Subtle dark gray grid */
   background-image: 
-    linear-gradient(to right, rgba(236, 37, 37, 0.4) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px);
-  background-size: 10px 10px;
-   mask-image: radial-gradient(ellipse 420px 240px at var(--x) var(--y), white 30%, gray 50%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 420px 240px at var(--x) var(--y), white 20%, transparent 80% );
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 5px 5px;
+  
+  /* The "Spotlight" Mask */
+  mask-image: radial-gradient(
+    circle 400px at var(--x) var(--y), 
+    black 20%, 
+    rgba(0, 0, 0, 0.5) 10%, 
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle 500px at var(--x) var(--y), 
+    black 20%, 
+    rgba(0, 0, 0, 0.75) 0%, 
+    transparent 100%
+  );
+
+  /* Smooth out the movement */
+  transition: mask-image 0.1s ease-out;
 }
+
+/* Optional: Add a glow effect behind the grid */
+/* .grid-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 400px at var(--x) var(--y), 
+    rgba(117, 241, 137, 0.15), 
+    transparent 80%
+  );
+  pointer-events: none;
+} */
